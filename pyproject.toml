@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beliefgeom"
+version = "0.1.0"
+description = "Belief-state geometry in transformers trained on single and nonergodically composed hidden Markov processes"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "transformer_lens>=2,<4",  # 4.x removed HookedTransformer
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "plotly",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "nbformat"]
+export = ["kaleido"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

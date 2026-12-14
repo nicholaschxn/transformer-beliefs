@@ -1,0 +1,21 @@
+# runs and exported figures
+runs/
+belief_geometry_runs/
+*.pt
+*.png
+!docs/*.png
+*.html
+
+# python
+__pycache__/
+*.egg-info/
+.venv/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# notebooks / editors
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
