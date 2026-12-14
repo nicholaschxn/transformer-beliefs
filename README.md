@@ -1,6 +1,6 @@
 # Belief Geometry of Nonergodic Composition 
 
-*TTIC 31170 (Spring 2026)*
+*TTIC 31170 (Autumn 2026)*
 
 
 Python code for training transformers on hidden Markov processes and on nonergodic compositions of several processes, and for testing whether the residual stream linearly represents the Bayesian belief state. It reproduces the 4-layer setup of *The Geometry of Nonergodic Composition* (Ray, Riechers & Shai, 2026) and extends it with the constrained-belief analyses (stage-by-stage probes, 1-layer models with exact enumeration, and the attention decomposition).
