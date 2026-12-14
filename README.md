@@ -3,7 +3,7 @@
 *TTIC 31170 (Autumn 2026)*
 
 
-Python code for training transformers on hidden Markov processes and on nonergodic compositions of several processes, and for testing whether the residual stream linearly represents the Bayesian belief state. It reproduces the 4-layer setup of *The Geometry of Nonergodic Composition* (Ray, Riechers & Shai, 2026) and extends it with the constrained-belief analyses (stage-by-stage probes, 1-layer models with exact enumeration, and the attention decomposition).
+Python code for training transformers on hidden Markov processes and on nonergodic compositions of several processes, and for testing whether the residual stream linearly represents the Bayesian belief state. It reproduces the 4-layer setup of *The Geometry of Nonergodic Composition* (Ray, Riechers & Shai, 2026) and extends it with the constrained-belief analyses (stage-by-stage probes, 1-layer models with exact enumeration, and the attention decomposition); paper linked <a href="https://nicholaschxn.github.io/assets/pdfs/hmm-paper.pdf" target="_blank">here</a>.
 
 
 ## Codebase Structure
@@ -43,14 +43,3 @@ Processes: `mess3`, `mess3_mix`, `wing_a`, `wing_b`, `wing_c`, `wing_mix`, `gram
 
 The notebook's library cells are generated from `src/beliefgeom/`. After changing a module, run `python scripts/sync_notebook.py` so the two stay identical.
 
-## Results
-
-<!-- TODO: held-out R² per layer for mess3_mix and wing_mix, final KL, and one sentence on the constrained vs full belief comparison -->
-
-## Notes
-
-- The composite of N components has block-diagonal T and initial belief (μ₁π₁, …, μ_Nπ_N), so the Bayesian belief factors as (w₁η₁, …, w_Nη_N). Figures draw each component's block as a cone in 3-D, coloured by the posterior entropy over components.
-- The constrained belief is the linear update r_d = π + Σ_s c_{z_s} T^{d−s}. When components differ in their single-token frequencies (Wing at α = 0.3 vs 0.9), its component weights drift without normalization and leave the simplex; it is a prediction for the attention output, not a probability.
-- Training uses the post's architecture and AdamW, but with constant lr followed by cosine decay instead of a constant lr.
-- Probes are ordinary least squares from the full residual stream, R² pooled over coordinates, held out by sequence (75/25). The 1-layer analyses fit in-sample over all reachable prefixes, as in the constrained-belief paper.
-- A saved run stores the process itself (transition matrices, μ, names) and the exact evaluation sequences, so it loads and re-analyses identically even if the registry changes.
