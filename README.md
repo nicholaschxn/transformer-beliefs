@@ -1,4 +1,4 @@
-# Belief Geometry of Nonergodic Composition 
+# Belief Updates in Transformers on Sparse and Hierarchical HMM
 
 *TTIC 31170 (Autumn 2026)*
 
@@ -9,10 +9,9 @@ Python code for training transformers on hidden Markov processes and on nonergod
 ## Codebase Structure
 
 ### Folders
-- `src/beliefgeom`: source code for this repository.
-- `scripts`: command-line entry points.
-- `notebooks`: a self-contained notebook that runs every analysis on Colab.
-- `tests`: unit tests.
+- `src/beliefgeom`: source code for this repository
+- `scripts`: command line entry
+- `tests`: unit tests
 
 ### Code
 - `src/beliefgeom/processes.py`: component HMMs (Mess3, Wing, a 4-state grammar, Even), the process registry, and `Nonergodic`, which composes components and computes exact full and constrained beliefs
