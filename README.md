@@ -3,7 +3,7 @@
 *TTIC 31170 (Autumn 2026)*
 
 
-Python code for training transformers on hidden Markov processes and on nonergodic compositions of several processes, and for testing whether the residual stream linearly represents the Bayesian belief state. It reproduces the 4-layer setup of *The Geometry of Nonergodic Composition* (Ray, Riechers & Shai, 2026) and extends it with the constrained-belief analyses (stage-by-stage probes, 1-layer models with exact enumeration, and the attention decomposition); paper linked <a href="https://nicholaschxn.github.io/assets/pdfs/hmm-paper.pdf" target="_blank">here</a>.
+Python code for training transformers on hidden Markov models and testing what beliefs the residual stream encodes in each layer; paper linked <a href="https://nicholaschxn.github.io/assets/pdfs/hmm-paper.pdf" target="_blank">here</a>.
 
 
 ## Codebase Structure
@@ -14,17 +14,17 @@ Python code for training transformers on hidden Markov processes and on nonergod
 - `tests`: unit tests
 
 ### Code
-- `src/beliefgeom/processes.py`: component HMMs (Mess3, Wing, a 4-state grammar, Even), the process registry, and `Nonergodic`, which composes components and computes exact full and constrained beliefs
-- `src/beliefgeom/models.py`: model and training configs, the 4-layer and 1-layer `HookedTransformer`s
-- `src/beliefgeom/data.py`: `EvalSet`, the held-out sequences with their exact beliefs and probe split
-- `src/beliefgeom/training.py`: training loop, learning-rate schedule, KL to the Bayes-optimal predictor
+- `src/beliefgeom/processes.py`: process definitions
+- `src/beliefgeom/models.py`: model and training configs
+- `src/beliefgeom/data.py`: `EvalSet`, data and evaluation sets
+- `src/beliefgeom/training.py`: training setup
 - `src/beliefgeom/runs.py`: saving and loading runs
 - `src/beliefgeom/probes.py`: activations and linear probes
-- `src/beliefgeom/plotting.py`: simplex and per-component cone figures
-- `src/beliefgeom/shallow.py`: exact enumeration and attention decomposition for 1-layer models
-- `scripts/train.py`: train the 4-layer model on a registry process and save the run
-- `scripts/probe.py`: held-out probe R² per layer for a saved run
-- `scripts/sync_notebook.py`: copy `src/` into the notebook's library cells
+- `src/beliefgeom/plotting.py`: simplex and per-component figures
+- `src/beliefgeom/shallow.py`: 1 layer models
+- `scripts/train.py`: train the 4-layer model 
+- `scripts/probe.py`: probe model layers
+- `scripts/sync_notebook.py`: copy `src/` into notebook's library cells
 
 ## Usage
 
